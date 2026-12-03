@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import path from "path";
 
 /**
  * Silk: Next (Unit/Node) owns the site. FastAPI runs on localhost via
@@ -63,13 +62,6 @@ const nextConfig: NextConfig = {
         destination: `${apiUpstream}/api/:path*`,
       },
     ];
-  },
-  webpack: (config) => {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      "@": path.join(__dirname, "src"),
-    };
-    return config;
   },
 };
 
