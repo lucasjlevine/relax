@@ -32,6 +32,10 @@ cp -R "$FRONTEND/.next/static" "$OUT/.next/static"
 if [[ -d "$FRONTEND/public" ]]; then
   cp -R "$FRONTEND/public" "$OUT/public"
 fi
-chmod u+x "$OUT/server.js"
+
+# Unit's http adapter lacks appendHeader; wrap Next's standalone entry.
+mv "$OUT/server.js" "$OUT/next-server.js"
+cp "$ROOT/deploy/silk/unit-server.js" "$OUT/server.js"
+chmod u+x "$OUT/server.js" "$OUT/next-server.js"
 
 echo "==> Web build ready: $OUT"

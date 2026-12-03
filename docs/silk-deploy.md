@@ -12,6 +12,8 @@ NetID **jlhorton**, repo at `~/www-root/relax`.
 
 No Python Unit / WSGI. No `/relax-api` path split.
 
+`build-web.sh` installs `deploy/silk/unit-server.js` as Unit’s `server.js`. That wrapper polyfills `ServerResponse.appendHeader` for NGINX Unit’s `unit-http` adapter (missing vs Node 18.3+), which Next 15.2+ needs during SSR.
+
 ```
 Browser → https://jlhorton.w3.uvm.edu/calc
                 → Unit [Node] → Next.js
